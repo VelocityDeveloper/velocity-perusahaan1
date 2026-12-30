@@ -67,7 +67,7 @@ function vd_datepost()
     ob_start();
     global $post;
     $postID = $post->ID;
-    $haripost = get_the_date('N', $postID);
+    $haripost = get_the_date('w', $postID);
     $tglpost = get_the_date('j', $postID);
     $blnpost = get_the_date('n', $postID);
     $tahunpost = get_the_date('Y', $postID);
@@ -75,6 +75,6 @@ function vd_datepost()
     $hari = [0 => 'Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     $bulan = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
-    echo '<div class="text-secondary">Diterbitkan ' . $hari[$haripost] . ',' . $tglpost . ' ' . $bulan[$blnpost] . ' ' . $tahunpost . '</div>';
+    echo '<div class="text-secondary">Diterbitkan ' . $hari[$haripost] . ', ' . $tglpost . ' ' . $bulan[$blnpost] . ' ' . $tahunpost . '</div>';
     return ob_get_clean();
 }
